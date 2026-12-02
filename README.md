@@ -105,6 +105,8 @@ Toutes les questions business sont dans [`sql_bornes/analyses_bornes.sql`](sql_b
 
 ## Dashboard (Looker Studio, 3 pages)
 
+**[Accéder au dashboard interactif en ligne sur Looker Studio](https://datastudio.google.com/reporting/f7135161-9b3c-4c47-9374-a05fee6adc38)**
+
 ### Page 1 — État du parc et dynamique
 <img src="dashboard_pages/dashboard_page1.png" alt="Page 1" width="32%" />
 
