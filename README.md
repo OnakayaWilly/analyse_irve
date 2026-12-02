@@ -77,7 +77,7 @@ Dans le fichier, **1 ligne = 1 point de charge**, mais `nbre_pdc` (nombre de PDC
 → Tous les comptages utilisent `COUNT(DISTINCT id_pdc_itinerance)` (PDC) et `COUNT(DISTINCT id_station_itinerance)` (stations).
 
 
-## 🔎 Questions business et requêtes SQL
+## Questions business et requêtes SQL
 
 Toutes les questions business sont dans [`sql_bornes/analyses_bornes.sql`](sql_bornes/analyses_bornes.sql)
 
