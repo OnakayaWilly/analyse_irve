@@ -26,7 +26,7 @@ Quatre axes d'analyse :
 ## Structure du dépôt
 
 
-## 🧹 Préparation des données
+##  Préparation des données
 
 ### 1. Nettoyage Excel 
 À partir du fichier source (schéma IRVE statique, ~40 colonnes), j'ai conservé uniquement les 27 colonnes utiles à l'analyse :
@@ -49,7 +49,7 @@ Colonnes calculées :
 - `longitude` / `latitude` : extraites de `coordonneesXY`
 
 
-  ## 2. Nettoyage BigQuery (`bornes.bornes_clean`)
+### 2. Nettoyage BigQuery (`bornes.bornes_clean`)
 
 
 
@@ -82,7 +82,7 @@ Dans le fichier, **1 ligne = 1 point de charge**, mais `nbre_pdc` (nombre de PDC
 - **Q7.** Top 15 opérateurs en volume de PDC vs puissance cumulée, avec taux de données obsolètes (cibles potentielles de rachat), via `QUALIFY`.
 
 
-## Résultats clés
+## Résultats clés & Enseignements
 
 | KPI | Valeur |
 |---|---|
