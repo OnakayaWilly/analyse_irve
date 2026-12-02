@@ -9,7 +9,7 @@ Projet d'analyse de données de bout en bout (nettoyage → SQL → dashboard) s
 Quatre axes d'analyse :
 1. **Offre et puissance** : `cat_puissance`, `puissance_nominale`, types de prises (CCS, Type 2…)
 2. **Accessibilité et expérience utilisateur** : `paiement_cb`, `condition_acces`, `implantation_station`
-3. **Couverture territorial et géospatial** : `code_insee_commune`, `latitude`, `longitude`
+3. **Couverture territoriale et géospatial** : `code_insee_commune`, `latitude`, `longitude`
 4. **Concurrence et fiabilité** : `nom_operateur`, `maj_moins_12_mois`, `date_mise_en_service`
 
 ## Stack technique
@@ -18,12 +18,25 @@ Quatre axes d'analyse :
 |---|---|
 | Nettoyage / préparation | Excel |
 | Stockage et requêtes | Google BigQuery (SQL standard) |
-| Visualisation | Data Studio (ex-Locker Studio) |
+| Visualisation | Data Studio (ex-Looker Studio) |
 | Source |  Lien : [Base nationale des IRVE (schéma statique)](https://www.data.gouv.fr/datasets/base-nationale-des-points-de-recharge-pour-vehicules-electriques-en-france-irve) |
 
 **Notions SQL mobilisées :** CTE, `GROUP BY`, `CASE WHEN`, `COUNTIF`, fonctions de fenêtrage (`LAG`, `RANK`, `DENSE_RANK`, `SUM() OVER()`), `QUALIFY`, fonctions géospatiales BigQuery (`ST_GEOGPOINT`, `ST_DISTANCE`), manipulation de chaînes (`LPAD`, `LEFT`), conversion de types.
 
 ## Structure du dépôt
+
+```
+analyse_irve/
+├── sql_bornes/
+│   ├── create_table.sql      # Création de bornes.bornes_clean
+│   └── analyses_bornes.sql   # Requêtes Q1 à Q7
+├── dashboard_pages/
+│   ├── dashboard_page1.png
+│   ├── dashboard_page2.png
+│   └── dashboard_page3.png
+└── README.md
+```
+
 
 
 ##  Préparation des données
@@ -44,7 +57,7 @@ Documentation du schéma : https://schema.data.gouv.fr/etalab/schema-irve-statiq
 
 Colonnes calculées :
 
-- `cat_puissance` : Lente (x < 7.4 kW) / Normale ( 7.4 kW  ≤ x < 22 kW) / Rapide ( 23 kW  ≤ x < 150 kW) / Ultra-rapide (≥ 150 kW)
+- `cat_puissance` : Lente (< 7,4 kW) / Normale (7,4 ≤ x ≤ 22 kW) / Rapide (22 < x < 150 kW) / Ultra-rapide (≥ 150 kW)
 - `maj_moins_12_mois` : indicateur de fraîcheur des données (`date_maj` < 12 mois)
 - `longitude` / `latitude` : extraites de `coordonneesXY`
 
@@ -108,13 +121,13 @@ Toutes les questions business sont dans [`sql_bornes/analyses_bornes.sql`](sql_b
 **[Accéder au dashboard interactif en ligne sur Looker Studio](https://datastudio.google.com/reporting/f7135161-9b3c-4c47-9374-a05fee6adc38)**
 
 ### Page 1 — État du parc et dynamique
-<img src="dashboard_pages/dashboard_page1.png" alt="Page 1" width="32%" />
+<img src="dashboard_pages/dashboard_page1.png" alt="Page 1" width="70%" />
 
 ### Page 2 — Territoires et rétrofit
-<img src="dashboard_pages/dashboard_page2.png" alt="Page 2" width="32%" />
+<img src="dashboard_pages/dashboard_page2.png" alt="Page 2" width="70%" />
 
 ### Page 3 — Concurrents et opportunités de rachat
-<img src="dashboard_pages/dashboard_page3.png" alt="Page 3" width="32%" />
+<img src="dashboard_pages/dashboard_page3.png" alt="Page 3" width="70%" />
 
 
 ##  Limites et pistes d'amélioration
@@ -125,24 +138,11 @@ Toutes les questions business sont dans [`sql_bornes/analyses_bornes.sql`](sql_b
 - L'analyse porte sur l'offre : l'ajouter à des données de **demande** (trafic, immatriculations VE, population) permettrait de prioriser plus finement les zones.
 - Piste technique : industrialiser le nettoyage Excel dans un script (Python / dbt) pour rendre le pipeline reproductible.
 
-## Structure du dépôt
-
-```
-analyse_irve/
-├── sql_bornes/
-│   ├── 00_create_table.sql      # Création de bornes.bornes_clean
-│   └── 01_analyses_bornes.sql   # Requêtes Q1 à Q7
-├── dashboard_pages/
-│   ├── dashboard_page1.png
-│   ├── dashboard_page2.png
-│   └── dashboard_page3.png
-└── README.md
-```
 
 ##  À propos de l'auteur
 
-Ce projet personnel a été réalisé par **Willy Onakaya Menge**, Data Analyst junior, dans une démarche de montée en compétences. Il illustre ma capacité à cadrer une problématique business, préparer des données, analyse SQL avancée (fenêtrage, géospatial) et faire de la restitution décisionnelle.
+Ce projet personnel a été réalisé par **Willy Onakaya Menge**, Data Analyst junior, dans une démarche de montée en compétences. Il illustre ma capacité à cadrer une problématique business, préparer des données, réaliser des analyses SQL avancées (fenêtrage, géospatial) et faire de la restitution décisionnelle.
 
-Contact : [willy.onakaya@gmail.com] 
+Contact : [willy.onakaya@gmail.com](mailto:willy.onakaya@gmail.com)
 
 *Dernière mise à jour : décembre 2026*
