@@ -51,6 +51,7 @@ Colonnes calculées :
 
 ### 2. Nettoyage BigQuery (`bornes.bornes_clean`)
 
+Le script complet est dans [`sql_bornes`](sql_bornes). Il corrige :
 
 
 - **Codes INSEE** importés en entier (`6161` → `'06161'`) via `LPAD`, et extraction du **département** (gestion des DROM `97x`)
@@ -65,6 +66,7 @@ Dans le fichier, **1 ligne = 1 point de charge**, mais `nbre_pdc` (nombre de PDC
 
 ## 🔎 Questions business et requêtes SQL
 
+Toutes les questions business sont dans [`sql_bornes/analyses_bornes.sql`](sql_bornes/analyses_bornes.sql)
 
 ### Bloc A — État du parc et adéquation technologique
 - **Q1.** Répartition des PDC par catégorie de puissance et compatibilité par type de prise (CCS, Type 2, E/F, CHAdeMO). Quelle part du parc est limitée à la charge lente/normale ?
@@ -101,6 +103,17 @@ Dans le fichier, **1 ligne = 1 point de charge**, mais `nbre_pdc` (nombre de PDC
 -  **Les leaders en volume (Bouygues Énergies & Services, IZIVIA, Freshmile) reposent surtout sur la charge lente/normale**, alors que Tesla, Allego ou Power Dot dominent en puissance moyenne.
 -  **Cibles potentielles de rachat / reprise de gestion** : des opérateurs de taille significative affichent un fort taux de données obsolètes (ex. TotalEnergies Marketing France ≈ 57 %, Power Dot France ≈ 49 %).
 
+## Dashboard (Looker Studio, 3 pages)
+
+### Page 1 — État du parc et dynamique
+<img src="dashboard_pages/dashboard_page1.png" alt="Page 1" width="32%" />
+
+### Page 2 — Territoires et rétrofit
+<img src="dashboard_pages/dashboard_page2.png" alt="Page 2" width="32%" />
+
+### Page 3 — Concurrents et opportunités de rachat
+<img src="dashboard_pages/dashboard_page3.png" alt="Page 3" width="32%" />
+
 
 ##  Limites et pistes d'amélioration
 
@@ -109,6 +122,20 @@ Dans le fichier, **1 ligne = 1 point de charge**, mais `nbre_pdc` (nombre de PDC
 - L'année 2026 étant en cours, les créations de PDC de l'année sont **partielles**.
 - L'analyse porte sur l'offre : l'ajouter à des données de **demande** (trafic, immatriculations VE, population) permettrait de prioriser plus finement les zones.
 - Piste technique : industrialiser le nettoyage Excel dans un script (Python / dbt) pour rendre le pipeline reproductible.
+
+## Structure du dépôt
+
+```
+analyse_irve/
+├── sql_bornes/
+│   ├── 00_create_table.sql      # Création de bornes.bornes_clean
+│   └── 01_analyses_bornes.sql   # Requêtes Q1 à Q7
+├── dashboard_pages/
+│   ├── dashboard_page1.png
+│   ├── dashboard_page2.png
+│   └── dashboard_page3.png
+└── README.md
+```
 
 ##  À propos de l'auteur
 
