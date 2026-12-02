@@ -62,7 +62,7 @@ Colonnes calculées :
 - `longitude` / `latitude` : extraites de `coordonneesXY`
 
 
-### 2. Nettoyage BigQuery (`bornes.bornes_clean`)
+### 2. Nettoyage BigQuery
 
 Le script complet est dans [`sql_bornes`](sql_bornes). Il corrige :
 
